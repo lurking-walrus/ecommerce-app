@@ -4,14 +4,22 @@ import jwt from 'jsonwebtoken';
 import { validateRequest, BadRequestError } from '@kornorg/common';
 
 import { User } from '../models/user';
+import { signupLimiter } from '../middlewares/rate-limit';
 
 const router = express.Router();
 
-router.post('/api/users/signup', [
+router.post('/api/users/signup', signupLimiter, [
     body('email')
+      // isEmail alone accepts an array of addresses
+      .isString()
+      .withMessage('Email must be valid')
+      .bail()
       .isEmail()
       .withMessage('Email must be valid'),
     body('password')
+      .isString()
+      .withMessage('Password must be between 4 and 20 characters')
+      .bail()
       // Sanitization step
       .trim()
       .isLength({ min: 4, max: 20 })
@@ -20,7 +28,8 @@ router.post('/api/users/signup', [
   validateRequest,
   async (req: Request, res: Response) => {
       const { email, password } = req.body;
-      const existingUser = await User.findOne({ email });
+      // $eq: match the value literally, never as a query operator
+      const existingUser = await User.findOne({ email: { $eq: email } });
 
       // Check if user exists
       if (existingUser) {

@@ -108,3 +108,16 @@ it('updates the ticket provided valid inputs', async () => {
     expect(ticketResponse.body.title).toEqual('new title');
     expect(ticketResponse.body.price).toEqual(100);
 });
+
+it('rate limits repeated updates from one client address', async () => {
+    const update = () =>
+      request(app)
+        .put(`/api/tickets/${new mongoose.Types.ObjectId().toHexString()}`)
+        .set('X-Forwarded-For', '203.0.113.1')
+        .send({ title: 'title', price: 10 });
+
+    for (let i = 0; i < 60; i++) {
+        await update().expect(401);
+    }
+    await update().expect(429);
+});

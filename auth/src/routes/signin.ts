@@ -5,15 +5,24 @@ import { validateRequest, BadRequestError } from '@kornorg/common';
 
 import { Password } from '../services/password';
 import { User } from '../models/user';
+import { signinLimiter } from '../middlewares/rate-limit';
 
 const router = express.Router();
 
 router.post('/api/users/signin', 
+  signinLimiter,
   [
     body('email')
+      // isEmail alone accepts an array of addresses
+      .isString()
+      .withMessage('Email must be valid')
+      .bail()
       .isEmail()
       .withMessage('Email must be valid'),
     body('password')
+      .isString()
+      .withMessage('You must supply a password')
+      .bail()
       .trim()
       .notEmpty()
       .withMessage('You must supply a password')
@@ -22,7 +31,8 @@ router.post('/api/users/signin',
   async (req: Request, res: Response) => {
     const { email, password } = req.body;
 
-    const existingUser = await User.findOne({ email });
+    // $eq: match the value literally, never as a query operator
+    const existingUser = await User.findOne({ email: { $eq: email } });
       if (!existingUser) {
         throw new BadRequestError('Invalid credentials');
       }

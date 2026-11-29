@@ -90,3 +90,45 @@ it('sets a cookie after successful signup', async () => {
     
     expect(response.get('Set-Cookie')).toBeDefined();
 });
+
+it('rejects an email that is not a string', async () => {
+    await request(app)
+      .post('/api/users/signup')
+      .send({ email: 'test@test.com', password: 'password' })
+      .expect(201);
+
+    const response = await request(app)
+      .post('/api/users/signup')
+      .send({
+          email: ['other@test.com', 'test@test.com'],
+          password: 'password'
+      })
+      .expect(400);
+
+    // must not reveal whether any address in the list is registered
+    expect(response.body.errors[0].message).toEqual('Email must be valid');
+});
+
+it('rejects a password that is not a string', async () => {
+    await request(app)
+      .post('/api/users/signup')
+      .send({ email: 'test@test.com', password: ['password'] })
+      .expect(400);
+});
+
+it('rate limits each client address separately', async () => {
+    const signup = (forwardedFor: string) =>
+      request(app)
+        .post('/api/users/signup')
+        .set('X-Forwarded-For', forwardedFor)
+        .send({});
+
+    for (let i = 0; i < 100; i++) {
+        await signup('203.0.113.1').expect(400);
+    }
+    await signup('203.0.113.1').expect(429);
+
+    // only the entry added by the proxy (the last one) identifies the client
+    await signup('198.51.100.9, 203.0.113.1').expect(429);
+    await signup('203.0.113.2').expect(400);
+});
