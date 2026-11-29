@@ -9,8 +9,10 @@ import { signupRouter } from './routes/signup';
 
 const app = express();
 // Make Express aware that it should trust traffic
-// from behind ingress nginx we're using
-app.set('trust proxy', true);
+// from behind ingress nginx we're using.
+// Trust exactly one hop, so req.ip (the rate limit key) is the address nginx
+// saw and not one the client put in X-Forwarded-For
+app.set('trust proxy', 1);
 app.use(json());
 app.use(
     cookieSession({
