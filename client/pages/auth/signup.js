@@ -23,7 +23,7 @@ export default () => {
     };
 
     return (
-        <form onSubmit={onSubmit}>
+        <form method="post" onSubmit={onSubmit}>
             <h1>Sign Up</h1>
             <div className="form-group">
                 <label>Email Address</label>
