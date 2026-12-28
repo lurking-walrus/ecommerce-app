@@ -1,6 +1,6 @@
 import express from 'express';
 
-import { currentUser } from '@kornorg/common';
+import { currentUser } from '@kornorg/ecommerce-common';
 
 const router = express.Router();
 

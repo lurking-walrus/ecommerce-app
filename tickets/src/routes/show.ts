@@ -1,5 +1,5 @@
 import express, { Request, Response } from 'express';
-import { NotFoundError } from '@kornorg/common';
+import { NotFoundError } from '@kornorg/ecommerce-common';
 import { Ticket } from '../models/ticket';
 import { readLimiter } from '../middlewares/rate-limit';
 

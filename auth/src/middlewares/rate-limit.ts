@@ -2,7 +2,7 @@ import rateLimit from 'express-rate-limit';
 
 const windowMs = 15 * 60 * 1000;
 
-// Same shape as the errors from @kornorg/common, which the client renders
+// Same shape as the errors from @kornorg/ecommerce-common, which the client renders
 const message = {
     errors: [{ message: 'Too many requests, please try again later' }]
 };

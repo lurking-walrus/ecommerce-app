@@ -1,7 +1,7 @@
 import express, { Request, Response } from 'express';
 import { body } from 'express-validator';
 import jwt from 'jsonwebtoken';
-import { validateRequest, BadRequestError } from '@kornorg/common';
+import { validateRequest, BadRequestError } from '@kornorg/ecommerce-common';
 
 import { User } from '../models/user';
 import { signupLimiter } from '../middlewares/rate-limit';

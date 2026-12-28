@@ -1,6 +1,6 @@
 import express, { json } from 'express';
 import cookieSession from 'cookie-session';
-import { errorHandler, NotFoundError, currentUser } from '@kornorg/common';
+import { errorHandler, NotFoundError, currentUser } from '@kornorg/ecommerce-common';
 import { createTicketRouter } from './routes/new';
 import { showTicketRouter } from './routes/show';
 import { indexTicketRouter } from './routes/index';
