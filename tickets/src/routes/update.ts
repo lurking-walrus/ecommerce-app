@@ -1,6 +1,6 @@
 import express, { Request, Response } from 'express';
 import { body } from 'express-validator';
-import { validateRequest, NotFoundError, requireAuth, NotAuthorizedError } from '@kornorg/common';
+import { validateRequest, NotFoundError, requireAuth, NotAuthorizedError } from '@kornorg/ecommerce-common';
 import { Ticket } from '../models/ticket';
 import { writeLimiter } from '../middlewares/rate-limit';
 import { TicketUpdatedPublisher } from '../events/publishers/ticket-updated-publisher';

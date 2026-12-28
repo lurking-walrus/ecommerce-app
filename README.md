@@ -59,8 +59,8 @@ Example application for an e-commerce website
 
 The common library used between services can be found [here](https://github.com/kornsour/ecommerce-common)
 
-To add the common module: `npm install @kornorg/common`
-To update the module: `npm update @kornorg/common`
+To add the common module: `npm install @kornorg/ecommerce-common`
+To update the module: `npm update @kornorg/ecommerce-common`
 
 ### NATS Test
 

@@ -1,6 +1,6 @@
 import express, { json } from 'express';
 import cookieSession from 'cookie-session';
-import { errorHandler, NotFoundError } from '@kornorg/common';
+import { errorHandler, NotFoundError } from '@kornorg/ecommerce-common';
 
 import { currentUserRouter } from './routes/current-user';
 import { signinRouter } from './routes/signin';
